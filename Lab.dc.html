@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>O Lab</title>
+<link rel="stylesheet" href="./vendor/google-fonts/fonts.css">
+<script src="./vendor/react.js"></script>
+<script src="./vendor/react-dom.js"></script>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Arimo:wght@400;500;700&family=Fira+Code:wght@400;500&display=swap">
+<style>
+body{margin:0;background:#fff;color:#000;font-family:'Arimo',Arial,Helvetica,sans-serif;font-weight:400}
+a{color:inherit;text-decoration:none}
+a:hover{opacity:.7}
+img{max-width:100%}
+.disp{font-family:'Instrument Serif','Times New Roman',serif;font-weight:400;text-transform:uppercase;letter-spacing:-0.01em;line-height:.95;margin:0;text-wrap:balance}
+.disp em{font-style:italic;text-transform:none}
+.it{text-transform:none}
+.it{font-family:'Fira Code',ui-monospace,Menlo,monospace;font-weight:400;font-style:normal;letter-spacing:-.02em;font-size:clamp(17px,2.1vw,26px)!important;line-height:1.4!important}
+.lbl{font-family:'Fira Code',ui-monospace,Menlo,monospace;font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:500}
+.mut{color:#6B645B}
+.sec{padding:72px 32px}
+@media (max-width:820px){.sec{padding:48px 32px}}
+.in{max-width:1200px;margin:0 auto}
+.row{display:flex;flex-wrap:wrap;gap:48px 72px;align-items:center}
+.row.rev{flex-direction:row-reverse}
+.c{flex:1 1 380px;min-width:0}
+.col{display:flex;flex-direction:column;gap:28px}
+.btn{display:inline-block;border:1px solid #000;padding:18px 36px;font-size:13px;letter-spacing:.22em;text-transform:uppercase;font-weight:400}
+.btn.fill{background:#000;color:#fff}
+.btns{display:flex;flex-wrap:wrap;gap:16px}
+.p{margin:0;font-size:19px;max-width:600px}
+.ph{background:#EFEFEF;color:#6B645B;display:flex;align-items:center;justify-content:center;text-align:center;font-size:11px;letter-spacing:.2em;text-transform:uppercase;padding:16px;box-sizing:border-box}
+.ph.sq{aspect-ratio:1/1}.ph.pt{aspect-ratio:4/5}
+.top{border-top:1px solid currentColor}
+.dk{background:#000;color:#fff;border-top:0}
+.dk .btn{border-color:#fff}.dk .btn.fill{background:#fff;color:#000}
+.dk .ph{background:#1C1C1C;color:#B9B4AA}
+.dk .mut{color:#B9B4AA}
+.dk .ul li,.dk .big{border-bottom-color:#fff}
+.mas{columns:3 300px;column-gap:20px}
+.mas>*{display:block;width:100%;margin:0 0 20px;break-inside:avoid;height:auto}
+.car{display:flex;align-items:flex-start;gap:16px;min-width:0;max-width:100%;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding-bottom:14px}
+.car>*{flex:0 0 100%;min-width:0;scroll-snap-align:start;margin:0}
+.car>img,.car>.play img,.car>.cc img{display:block;width:100%;height:auto;aspect-ratio:var(--ar,4/5);object-fit:cover;object-position:center;max-width:100%}
+.car>.cc{display:flex;flex-direction:column;gap:12px}
+.cw{position:relative;min-width:0}
+.pm{overflow:hidden;margin:0 -32px}
+.pm-t{display:flex;width:max-content;animation:pm 45s linear infinite}
+.pm-t:hover{animation-play-state:paused}
+.pm-t img{flex:none;display:block;width:min(64vw,300px);height:auto;aspect-ratio:4/5;object-fit:cover;margin-right:16px}
+@keyframes pm{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.pm{overflow-x:auto}.pm-t{animation:none}}
+.mq{overflow:hidden;background:#fff;color:#000;border-top:1px solid #000;border-bottom:1px solid #000;padding:20px 0}
+.mq-t{display:flex;width:max-content;animation:mq 50s linear infinite}
+.mq-t span{white-space:nowrap;padding-right:56px;font-family:'Instrument Serif','Times New Roman',serif;font-size:clamp(24px,3vw,36px);line-height:1;text-transform:uppercase;letter-spacing:.01em}
+@keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.mq-t{animation:none}}
+.car.chs>*{flex-basis:88%}
+@media (min-width:821px){.car.chs>*{flex-basis:calc((100% - 32px)/3)}}
+@media (min-width:821px){.car.chs.rc>*{flex-basis:calc((100% - 16px)/2)}}
+.bnd{padding:28px 20px;min-width:0}
+.bnd.bk{background:#000}
+.bnd.wh{background:#fff}
+.bnd .chc{background:#fff;color:#000;border-color:#000}
+.bnd.wh .chc{background:#000;color:#fff;border-color:#000}
+.chc.rcc{min-height:180px;gap:14px;justify-content:space-between}
+.chc{border:1px solid #000;padding:28px 24px 32px;display:flex;flex-direction:column;gap:18px;box-sizing:border-box;align-self:stretch}
+.cw.cwd::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 44' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 6 L21 22 L7 38'/%3E%3C/svg%3E");background-color:rgba(255,255,255,.7)}
+.cw::after{content:"";position:absolute;right:10px;top:calc(50% - 7px);transform:translateY(-50%);width:28px;height:44px;pointer-events:none;opacity:.8;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 44' fill='none' stroke='white' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 6 L21 22 L7 38'/%3E%3C/svg%3E") center/contain no-repeat;filter:drop-shadow(0 0 4px rgba(0,0,0,.45))}
+@media (min-width:821px){.car>*{flex-basis:calc((100% - 32px)/3)}}
+@media (min-width:821px){.car.two>*{flex-basis:calc((100% - 16px)/2)}}
+.play{position:relative}
+.play span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.ft .lbl,.ft .lbl a,.ft .fnav a{font-family:Arimo,Arial,sans-serif;font-size:13px;letter-spacing:.22em;font-weight:400}
+.ft a[href^="mailto"]{letter-spacing:.12em}
+.ctr .p b{font-weight:700}
+.ctr .p em{font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-size:1.3em;line-height:1.1}
+.cf>h3+.top{border-top:0}
+.cfp+.top{border-top:0}
+.ctr .top .p{text-align:left;hyphens:none;-webkit-hyphens:none;font-size:16px}
+.ctr .ul li:last-child{border-bottom:0}
+.ctr .ul,.ctr .ul li,.ctr .top{text-align:left}
+.ctr .p{max-width:none!important;text-align:justify;text-justify:inter-word;hyphens:auto;-webkit-hyphens:auto;font-size:17px}
+.fnav{display:grid;grid-template-columns:repeat(4,auto);gap:12px 48px;justify-content:center;text-align:center}
+@media (max-width:640px){.fnav{grid-template-columns:repeat(2,1fr);gap:18px 24px;width:100%;max-width:320px}}
+.hn a{display:block;border:1px solid #fff;padding:14px 10px}
+@media (min-width:641px){.hn{gap:16px 16px;grid-template-columns:repeat(4,minmax(0,1fr));max-width:760px;margin:0 auto;width:100%}}
+@media (max-width:640px){.hn{gap:12px 12px}}
+.bleed{width:100%;max-width:560px}
+@media (max-width:820px){.bleed{max-width:none;width:calc(100% + 64px);margin-left:-32px}.nopt{padding-top:0}}
+.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.g4 a{display:flex;flex-direction:column;gap:12px}
+.g4 img{aspect-ratio:3/4;object-fit:cover;width:100%;height:auto}
+@media (max-width:820px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ul{margin:0;padding:0;list-style:none}
+.ul li{padding:14px 0;border-bottom:1px solid #000;font-size:18px}
+.blk{background:#000;color:#fff;padding:36px 28px;box-sizing:border-box}
+.blk .ul li,.ctr .blk .ul li{border-bottom-color:#fff}
+.blk .ul li:last-child{border-bottom:0}
+.blkw{background:#fff;color:#000;padding:36px 28px;box-sizing:border-box}
+.blkw .ul li,.ctr .blkw .ul li{border-bottom-color:#000}
+.blkw .ul li:last-child{border-bottom:0}
+.big{display:flex;justify-content:space-between;gap:16px;padding:24px 0;border-bottom:1px solid #000;font-family:'Instrument Serif',serif;font-size:clamp(28px,4vw,40px);line-height:1.1}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 32px}
+@media (max-width:820px){.g3{grid-template-columns:minmax(0,1fr)}.capa-img{height:100% !important}}
+.fld{display:flex;flex-direction:column;gap:8px}
+.fld input,.fld select,.fld textarea{font:inherit;font-size:18px;padding:14px 0;border:0;border-bottom:1px solid #000;background:#fff;color:#000;border-radius:0;outline:none;width:100%;box-sizing:border-box}
+.fld input:focus,.fld select:focus,.fld textarea:focus{border-bottom-width:2px}
+</style>
+</helmet>
+<div style="width: 100%; box-sizing: border-box; background: #fff; color: #000; font-size: 18px; line-height: 1.6">
+<div style="position:relative;height:100vh;min-height:560px;overflow:hidden;background:#000">
+<img src="./assets/e3d2af83f040caeb1ea91f7093cd791f.jpg" alt="Mulher com colar de pérolas em movimento" style="position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:center">
+<div style="position:absolute;inset:0;background:rgba(0,0,0,.45)"></div>
+<div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:96px 32px 48px;color:#fff"><div class="in col" style="gap:28px;align-items:flex-start;width:100%"><span class="lbl">o lab</span><h1 class="disp" style="font-size:clamp(44px,7vw,100px);max-width:1000px">um laboratório de comunicação para marcas, creators e especialistas de moda, beleza &amp; lifestyle.</h1></div></div>
+<div style="position:fixed;z-index:60;left:0;right:0;top:0;padding:12px max(32px,env(safe-area-inset-right,0px));color:#000;background:#fff"><div class="in" style="display:flex;align-items:center;justify-content:space-between;gap:12px"><div class="lbl" style="display:flex;flex-wrap:wrap;gap:8px 14px;font-size:10px;letter-spacing:.16em"><a href="Lab.dc.html">o lab</a><a href="Servicos.dc.html">serviços</a><a href="Portfolio.dc.html">projetos</a><a href="Contato.dc.html">contato</a></div><a href="Menu.dc.html" aria-label="Abrir menu" style="flex:0 0 auto;width:44px;height:44px;display:flex;align-items:center;justify-content:flex-end"><svg width="30" height="10" viewBox="0 0 30 10" fill="none" stroke="#000" stroke-width="1.2" aria-hidden="true"><path d="M0 1 H30 M0 9 H30"/></svg></a></div></div>
+</div>
+<div class="sec dk" style="padding-top:64px;padding-bottom:40px"><div class="in row">
+<div class="c" style="max-width:480px"><img src="./assets/0e6079d0e19b5613c34797c447ed82e0.jpg" alt="Concha e mulher com pingente de pérola" style="display:block;width:100%;height:auto;"></div>
+<div class="c col">
+<span class="lbl">o que a ostrea faz</span>
+<p class="p">A OSTREA é um LAB de Comunicação que transforma negócios, talentos e ideias em marcas com identidade, posicionamento e presença.</p>
+<p class="p">Trabalhamos com creators, especialistas e marcas, especialmente mulheres que desejam profissionalizar sua atuação e construir negócios cada vez mais fortes.</p>
+<p class="p">Acreditamos que uma marca vai muito além do que vende ou publica. Ela está na forma como se apresenta, se comunica, cria conexões e conquista seu espaço.</p>
+<p class="p">É a partir dessa visão que desenvolvemos nosso trabalho em quatro frentes complementares:</p>
+</div></div></div>
+<div class="sec top" style="padding-top:0;padding-bottom:64px"><div class="in"><ul class="ul">
+<li style="display:flex;flex-direction:column;gap:28px;padding:56px 0"><div style="width:100%;max-width:480px"><img src="./assets/0c00b549a53e7051677be8cb35e435c5.jpg" alt="Moodboard editorial com carimbos, assinaturas e capas de revista" style="display:block;width:100%;height:auto;"></div><span class="disp" style="font-size:clamp(34px,4.4vw,56px)">branding</span><span class="p" style="max-width:760px">Sabe quando você tem um bom produto, um negócio ou um trabalho incrível, mas sente que sua marca ainda não transmite tudo o que tem de especial? A gente te ajuda a encontrar seus diferenciais e transformar o que você já tem em uma marca de verdade.</span></li>
+<li style="display:flex;flex-direction:column;gap:28px;padding:56px 0"><div style="width:100%;max-width:480px"><img src="./assets/e42e6937ae9d0409402640b7a0af3d3d.jpg" alt="Mulher desenhando em um caderno diante de um mural de referências" style="display:block;width:100%;height:auto;"></div><span class="disp" style="font-size:clamp(34px,4.4vw,56px)">direção criativa</span><span class="p" style="max-width:760px">Sabe quando você vê algo e fica encantada? Quando uma estética te inspira ou uma experiência te surpreende? Criamos conceitos, universos visuais e experiências que despertam esse tipo de sensação.</span></li>
+<li style="display:flex;flex-direction:column;gap:28px;padding:56px 0"><div style="width:100%;max-width:480px"><img src="./assets/03751092b7b52cbb5d8bdc73f7634ad1.jpg" alt="Mulher agachada com notebook diante de painel de madeira" style="display:block;width:100%;height:auto;"></div><span class="disp" style="font-size:clamp(34px,4.4vw,56px)">marketing de conteúdo</span><span class="p" style="max-width:760px">Sabe quando uma marca consegue entrar nas conversas do momento e trazer referências que você ama? Isso é inteligência cultural. Criamos conteúdos que conectam sua marca ao mundo à sua volta e tornam sua comunicação mais interessante e relevante.</span></li>
+<li style="display:flex;flex-direction:column;gap:28px;padding:56px 0 0;border-bottom:0"><div style="width:100%;max-width:480px"><img src="./assets/357bed426b807e850ee0e49fdae35365.jpg" alt="Mulher de boina marrom segurando um produto em um evento de marca" style="display:block;width:100%;height:auto;"></div><span class="disp" style="font-size:clamp(34px,4.4vw,56px)">relações públicas</span><span class="p" style="max-width:760px">Você já cria conteúdo, tem seu público e construiu uma presença nas redes. Mas sabe como transformar tudo isso em oportunidades? Te ajudamos a prospectar marcas, negociar parcerias e profissionalizar sua carreira como creator.</span></li>
+</ul></div></div>
+<div class="sec dk" style="padding-bottom:64px"><div class="in col" style="gap:32px">
+<span class="lbl">para quem</span>
+<h2 class="disp" style="font-size:clamp(44px,7vw,100px)">para quem é a ostrea?</h2>
+<p class="it" style="margin:0;font-size:clamp(26px,3vw,38px);line-height:1.15;max-width:900px">A OSTREA trabalha com mulheres, marcas e empresas dos universos de moda, beleza e lifestyle, que buscam estratégia, criatividade e direção para desenvolver suas marcas, fortalecer sua presença e criar projetos relevantes.</p>
+<ul class="ul" style="border-top:1px solid #fff;margin-top:24px"><li style="display:flex;flex-wrap:wrap;gap:20px 56px;padding:40px 0;border-bottom:1px solid #fff"><div style="flex:1 1 300px;display:flex;gap:20px;align-items:flex-start;min-width:0"><span class="disp" style="flex:0 0 44px;font-size:44px;line-height:1">1</span><h3 class="disp" style="font-size:clamp(28px,3.4vw,44px)">fundadoras e empreendedoras</h3></div><div class="col" style="flex:1 1 380px;gap:20px;min-width:0"><div style="width:100%;max-width:480px"><img src="./assets/0f4e4a2061d0104c30c97399568a02f4.jpg" alt="Mulher de boné branco bebendo suco verde diante do notebook, com livros de moda sobre a mesa" style="display:block;width:100%;height:auto"></div><p class="p" style="margin:0;max-width:none">Você tem um negócio ou é fundadora de uma marca e deseja fortalecer o posicionamento da sua empresa e desenvolver também sua marca pessoal.</p><p class="mut" style="margin:0;font-size:16px;line-height:1.7">Fundadoras de marcas de moda, beleza e lifestyle · Donas de lojas físicas e e-commerces · Empresárias e empreendedoras do setor · Donas de estúdios, espaços e estabelecimentos</p></div></li><li style="display:flex;flex-wrap:wrap;gap:20px 56px;padding:40px 0;border-bottom:1px solid #fff"><div style="flex:1 1 300px;display:flex;gap:20px;align-items:flex-start;min-width:0"><span class="disp" style="flex:0 0 44px;font-size:44px;line-height:1">2</span><h3 class="disp" style="font-size:clamp(28px,3.4vw,44px)">creators e influenciadoras</h3></div><div class="col" style="flex:1 1 380px;gap:20px;min-width:0"><div style="width:100%;max-width:480px"><img src="./assets/e403ab349f76dfae8a95abb71eeb9e7f.jpg" alt="Mão segurando um celular que fotografa uma mulher sentada na calçada de uma rua em Paris" style="display:block;width:100%;height:auto"></div><p class="p" style="margin:0;max-width:none">Você produz conteúdo, construiu uma comunidade e deseja profissionalizar sua carreira, fortalecer sua marca pessoal e conquistar oportunidades comerciais.</p><p class="mut" style="margin:0;font-size:16px;line-height:1.7">Influenciadoras digitais · Creators de moda, beleza e lifestyle</p></div></li><li style="display:flex;flex-wrap:wrap;gap:20px 56px;padding:40px 0;border-bottom:1px solid #fff"><div style="flex:1 1 300px;display:flex;gap:20px;align-items:flex-start;min-width:0"><span class="disp" style="flex:0 0 44px;font-size:44px;line-height:1">3</span><h3 class="disp" style="font-size:clamp(28px,3.4vw,44px)">especialistas e profissionais autônomas</h3></div><div class="col" style="flex:1 1 380px;gap:20px;min-width:0"><div style="width:100%;max-width:480px"><img src="./assets/c24c61113ee50e00c4eebbb21e0f4924.jpg" alt="Esteticista de colete preto aplicando máscara facial em uma cliente deitada" style="display:block;width:100%;height:auto"></div><p class="p" style="margin:0;max-width:none">Você trabalha com moda, beleza ou lifestyle e deseja fortalecer sua imagem profissional, construir autoridade e atrair clientes.</p><p class="mut" style="margin:0;font-size:16px;line-height:1.7">Especialistas de beleza · Dermatologistas e esteticistas · Maquiadoras e profissionais de beleza · Consultoras de moda e imagem · Personal stylists · Outras profissionais especializadas desses segmentos</p></div></li><li style="display:flex;flex-wrap:wrap;gap:20px 56px;padding:40px 0;border-bottom:1px solid #fff"><div style="flex:1 1 300px;display:flex;gap:20px;align-items:flex-start;min-width:0"><span class="disp" style="flex:0 0 44px;font-size:44px;line-height:1">4</span><h3 class="disp" style="font-size:clamp(28px,3.4vw,44px)">marcas e empresas</h3></div><div class="col" style="flex:1 1 380px;gap:20px;min-width:0"><div style="width:100%;max-width:480px"><img src="./assets/43681437f30f2d33d2f486513b79f602.jpg" alt="Duas mulheres conversando diante de uma parede com referências visuais de uma marca de beleza" style="display:block;width:100%;height:auto"></div><p class="p" style="margin:0;max-width:none">Você tem ou representa uma marca ou empresa e busca desenvolver sua identidade, fortalecer seu posicionamento e criar estratégias, conteúdos e campanhas.</p><p class="mut" style="margin:0;font-size:16px;line-height:1.7">Marcas de roupas e acessórios · Marcas de cosméticos e skincare · Lojas e e-commerces · Academias e espaços fitness · Salões e estúdios de beleza · Clínicas e espaços de estética · Marcas de decoração, casa e lifestyle · Empresas de moda, beleza e bem-estar</p></div></li><li style="display:flex;flex-wrap:wrap;gap:20px 56px;padding:40px 0;border-bottom:1px solid #fff"><div style="flex:1 1 300px;display:flex;gap:20px;align-items:flex-start;min-width:0"><span class="disp" style="flex:0 0 44px;font-size:44px;line-height:1">5</span><h3 class="disp" style="font-size:clamp(28px,3.4vw,44px)">mulheres e eventos especiais</h3></div><div class="col" style="flex:1 1 380px;gap:20px;min-width:0"><div style="width:100%;max-width:480px"><img src="./assets/019f3491e25124a957aaa38c40d5ea08.jpg" alt="Noiva de véu deitada em cadeiras de festa ao ar livre e, abaixo, sorrindo com biscoitos decorados sobre os olhos" style="display:block;width:100%;height:auto"></div><p class="p" style="margin:0;max-width:none">Você está organizando uma celebração pessoal ou um evento para sua marca e deseja conceito, identidade visual e direção criativa.</p><p class="mut" style="margin:0;font-size:16px;line-height:1.7">Noivas e casamentos · Aniversariantes e festas · Formandas e formaturas · Debutantes · Lançamentos de marcas e produtos · Eventos para clientes e comunidades · Encontros, experiências e ativações de marca · Eventos corporativos e sociais</p></div></li></ul>
+</div></div>
+<div class="sec nopt" style="padding-bottom:56px"><div class="in col" style="gap:40px;max-width:900px">
+<div class="bleed"><img src="./assets/57c5d68dd73e8b6612f9297a0ca640a5.jpg" alt="Pintura de uma ostra aberta com pérolas nas mãos" style="display:block;width:100%;height:auto"></div>
+<span class="lbl">o nome</span>
+<h2 class="disp" style="font-size:clamp(44px,7vw,100px)">por que ostrea?</h2>
+<p class="it" style="margin:0;font-size:clamp(26px,3.4vw,44px);line-height:1.15">Ostrea é a palavra em latim para ostra.</p>
+<p class="p" style="max-width:none">Escolhemos esse nome pela beleza do processo de criação de uma pérola: uma transformação que acontece com delicadeza, tempo e atenção aos detalhes. É assim que enxergamos cada projeto.</p>
+<p class="p" style="max-width:none">Mais do que desenvolver marcas, queremos cuidar de cada processo criativo com profundidade, sensibilidade e a importância que ele merece.</p>
+</div></div>
+<div style="position:relative;min-height:640px;overflow:hidden;background:#000;color:#fff;display:flex;align-items:center;justify-content:center"><img src="./assets/31f6c4cfc58acdd5d880708f53f56651.jpg" alt="Mulher trabalhando no notebook com fotos e referências sobre a mesa" style="position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:center"><div style="position:absolute;inset:0;background:rgba(0,0,0,.5)"></div><div class="in col" style="position:relative;align-items:center;text-align:center;gap:32px;padding:96px 32px;width:100%"><p class="it" style="margin:0;font-size:clamp(28px,4vw,52px);line-height:1.1;max-width:900px;text-wrap:balance">Você não precisa apenas fazer mais. Precisa profissionalizar a maneira como faz.</p><p class="p" style="margin:0;max-width:620px">A OSTREA reúne essas competências para ajudar você a desenvolver uma atuação mais profissional, consistente e reconhecida.</p><div class="btns" style="justify-content:center"><a href="Servicos.dc.html" class="btn" style="background:#fff;color:#000;border-color:#fff">conheça nossos serviços</a></div></div></div>
+<div class="dk ft" style="padding:56px 32px 48px"><div class="in" style="display:flex;flex-direction:column;align-items:center;gap:36px;text-align:center">
+<div style="display:flex;flex-direction:column;align-items:center;gap:14px"><img src="./assets/d69f41be96cfa2920c588984f7980d05.png" alt="OSTREA" style="display:block;width:200px;height:auto"><span class="lbl">lab de comunicação</span></div>
+<div class="lbl fnav hn"><a href="Lab.dc.html">o lab</a><a href="Servicos.dc.html">serviços</a><a href="Portfolio.dc.html">projetos</a><a href="Contato.dc.html">contato</a></div>
+<div class="lbl" style="display:flex;flex-direction:column;align-items:center;gap:14px"><a href="https://www.instagram.com/ostrea.cc/">instagram</a><a href="mailto:ostrea.cc@gmail.com" style="letter-spacing:.12em;text-transform:none;font-weight:300">ostrea.cc@gmail.com</a></div>
+<span style="font-size:14px" class="mut">brasil | worldwide · © 2026 ostrea · todos os direitos reservados</span>
+</div></div>
+<a href="https://wa.me/5521936183668?text=Oi%2C%20Ostrea%20%F0%9F%8C%9F%20quero%20saber%20mais%20sobre%20%5B%20digite%20o%20servi%C3%A7o%20aqui%20%5D" aria-label="Conversar pelo WhatsApp" style="position:fixed;right:max(20px,env(safe-area-inset-right,0px));bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:50;width:56px;height:56px;border-radius:50%;background:#000;border:1px solid #fff;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(0,0,0,.35)"><svg width="28" height="28" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></a>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":3600}}'>
+class Component extends DCLogic {
+
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

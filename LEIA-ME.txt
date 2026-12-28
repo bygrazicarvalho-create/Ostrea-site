@@ -1,0 +1,9 @@
+SITE OSTREA - pasta pronta para hospedar
+
+Como publicar no seu dominio:
+1. Escolha um servico de hospedagem de sites estaticos (por exemplo Netlify, Cloudflare Pages ou Tiiny Host).
+2. Envie ESTA PASTA inteira (todas as subpastas junto). A pagina inicial e o arquivo index.html.
+3. No servico, conecte o seu dominio e siga as instrucoes de DNS que ele mostrar.
+
+Nao apague as pastas "assets" e "vendor" nem o arquivo support.js: o site precisa deles para funcionar.
+O formulario de candidatura abre o Tally em outra aba.
